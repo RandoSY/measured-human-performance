@@ -1,0 +1,2 @@
+# Preserve original file bytes on checkout, including mixed LF and CRLF.
+* -text

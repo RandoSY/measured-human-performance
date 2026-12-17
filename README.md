@@ -8,6 +8,10 @@ The emphasis is transparent measurement rather than opaque scoring. Raw observat
 
 ### FFT — Fair Fitness Testing
 
+**[FFT 0.5.0 · Demo + Live](fft/mobile/v0.5.0/)** · [User and Programmer’s Guide](fft/mobile/v0.5.0/downloads/FFT_User_and_Programmers_Guide_v0.5.0_GitHub.pdf) · [Android and iPhone source](fft/mobile/v0.5.0/source/) · [SHA-256 checksums](fft/mobile/v0.5.0/SHA256SUMS)
+
+Try the 45-second simulated run without sensors. The Android preview passed eight unit tests. Native iPhone compilation and physical testing remain pending.
+
 FFT is the reference application for guided walking/fitness testing. Its architecture combines a requested work level, confirmation that the activity actually occurred, and live monitoring intended to keep the session within defined limits.
 
 ### SQM+

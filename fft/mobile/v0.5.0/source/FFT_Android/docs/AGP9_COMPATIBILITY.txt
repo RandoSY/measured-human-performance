@@ -1,0 +1,19 @@
+FFT v0.4.1 REFERENCE BASELINE build compatibility pin
+
+This archive preserves the build stack found in the user's current functioning project after updating Android Studio.
+
+Pinned project stack:
+- Android Gradle Plugin: 9.0.1
+- Gradle wrapper: 9.1.0
+- compileSdk: 36
+- targetSdk: 36
+- minSdk: 26
+- Java source/target compatibility: 17
+- AGP built-in Kotlin / Compose compiler line: 2.2.10
+- Compose BOM: 2026.04.01
+- Gradle daemon JVM criteria: JetBrains JDK 25
+
+Important distinction:
+The project compiles Java/Kotlin-facing bytecode with Java 17 compatibility while the updated Android Studio / Gradle daemon may run on JetBrains Runtime 25. These are different settings and are intentionally preserved as found in the working project.
+
+The project is deliberately not being upgraded merely to chase newer AGP/API numbers. This baseline exists to keep the known-working FFT toolchain reproducible while feature and safety changes are made deliberately.
