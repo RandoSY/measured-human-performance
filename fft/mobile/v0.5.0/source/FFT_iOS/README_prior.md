@@ -12,7 +12,7 @@ Open this folder in Android Studio for Android or open FFT_iOS.xcodeproj in Xcod
 4. For a 180-second reference run with 253 steps, expect 84.3 SPM. The archived demonstration had a target of 87 SPM and simulated heart rate of 94 BPM average and 119 BPM peak. These numbers are examples, never defaults.
 5. Verify on a small phone with larger text before release. Confirm the stop button remains accessible. Native build, signing and device testing remain outstanding.
 
-No changes to timing, Bluetooth handling, scoring or stop thresholds. Internal metronome identifiers retain their original names for compatibility.
+No changes to timing, Bluetooth handling, scoring or stop thresholds. Internal timer identifiers retain their original names for compatibility.
 
 ---
 
@@ -33,8 +33,8 @@ Native SwiftUI/CoreBluetooth/Core Motion port of the working FFT Android referen
 - Manual Disconnect disables reconnect until the operator explicitly scans/connects again.
 
 ## Retained from v0.3
-- Audible metronome with `.playback` audio session and TEST BEEP.
-- Full-volume cue players and non-fatal audio error handling.
+- Audible cadence prompts with `.playback` audio session and TEST BEEP.
+- Full-volume cadence prompt playback and non-fatal audio error handling.
 - Numeric keyboard Done button and keyboard dismissal behavior.
 
 ## Quick BLE test

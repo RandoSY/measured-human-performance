@@ -8,7 +8,9 @@ The emphasis is transparent measurement rather than opaque scoring. Raw observat
 
 ### FFT — Fair Fitness Testing
 
-**[FFT 0.5.0 · Demo + Live](fft/mobile/v0.5.0/)** · [User and Programmer’s Guide](fft/mobile/v0.5.0/downloads/FFT_User_and_Programmers_Guide_v0.5.0_GitHub.pdf) · [Android and iPhone source](fft/mobile/v0.5.0/source/) · [SHA-256 checksums](fft/mobile/v0.5.0/SHA256SUMS)
+**[FFT 0.5.0 · Demo + Live](fft/mobile/v0.5.0/)** · [User and Programmer’s Guide](fft/guides/v0.5.0-r1/FFT_User_and_Programmers_Guide_v0.5.0_R1.pdf) · [Android and iPhone source](fft/mobile/v0.5.0/source/) · [SHA-256 checksums](fft/mobile/v0.5.0/SHA256SUMS)
+
+A **cadence prompt** is the sound FFT makes to tell you when to take one step. A step is one footfall. Cadence is measured in steps per minute (SPM). Only heart rate is measured in beats per minute (BPM).
 
 Try the 45-second simulated run without sensors. The Android preview passed eight unit tests. Native iPhone compilation and physical testing remain pending.
 

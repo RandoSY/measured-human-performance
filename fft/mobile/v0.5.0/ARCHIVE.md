@@ -6,7 +6,7 @@ The two expanded trees in source/ come directly from the original 0.5.0 ZIPs. Ea
 
 ## Guide
 
-The original supplied 799,507-byte PDF is under downloads/. The 774,512-byte ReportLab output and original generation script are in guide/originals/. Both render identically across 16 pages. The public edition uses GitHub downloads. To regenerate it from guide/, install ReportLab 4.4.10 in a Python environment and run `python3 build_guide.py`. The script uses the bundled fonts and licenses, the original phone capture and the icon under source/FFT_iOS. Run in a disposable copy to keep the manifest unchanged. Page renderings and the contact sheet for the original edition are in evidence/guide/.
+The original supplied 799,507-byte PDF is under downloads/. The 774,512-byte ReportLab output and original generation script are in guide/originals/. Both render identically across 16 pages. The R1 public edition uses GitHub downloads. The original page renderings and archived PDFs predate the terminology correction. The R1 source ZIPs and matching expanded trees have updated documentation and checksums only. To regenerate it from guide/, install ReportLab 4.4.10 in a Python environment and run `python3 build_guide.py`. The script uses the bundled fonts and licenses, the original phone capture and the icon under source/FFT_iOS. Run in a disposable copy to keep the manifest unchanged. Page renderings and the contact sheet for the original edition are in evidence/guide/.
 
 ## Evidence and history
 

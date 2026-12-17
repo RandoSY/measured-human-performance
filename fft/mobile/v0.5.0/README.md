@@ -2,18 +2,18 @@
 
 **Randall S. Young, Ed.S. · Project ATLAS · 17 December 2026**
 
-[Read the 16-page guide](downloads/FFT_User_and_Programmers_Guide_v0.5.0_GitHub.pdf) · [Visit the ATLAS exhibit](https://randosy.github.io/project-atlas/atlas/fair-fitness-testing/) · [Check file integrity](SHA256SUMS)
+[Read the corrected guide · R1](downloads/FFT_User_and_Programmers_Guide_v0.5.0_GitHub.pdf) · [Visit the ATLAS exhibit](https://randosy.github.io/project-atlas/atlas/fair-fitness-testing/) · [Check file integrity](SHA256SUMS)
 
-Try **Demo** first. The 45-second example needs no strap, motion or sensor permissions. It illustrates 30 seconds of stepping followed by 15 seconds of simulated recovery. Watch the difference between cadence in SPM and heart rate in BPM. **Live** connects to a standard Bluetooth heart-rate source and checks phone motion. A Bluetooth simulator also appears in Live. Label those trials separately.
+Try **Demo** first. The 45-second example needs no strap, motion or sensor permissions. It illustrates 30 seconds of stepping followed by 15 seconds of simulated recovery. A cadence prompt is the sound that tells you when to step. The silent demo simulates those prompts. A step is one footfall. Cadence is measured in steps per minute (SPM). Heart rate is measured in beats per minute (BPM). **Live** connects to a standard Bluetooth heart-rate source and checks phone motion. A Bluetooth simulator also appears in Live. Label those trials separately.
 
 | Package | Download | Browse |
 |---|---|---|
 | Android 8+ preview | [Installable APK](https://github.com/RandoSY/measured-human-performance/raw/main/fft/mobile/v0.5.0/downloads/FFT_Demo_Live_0.5.0.apk) | [Build metadata and test results](evidence/android/) |
-| Android Studio | [Original project ZIP](downloads/FFT_Android_Demo_Live_0.5.0.zip) | [Kotlin, tests and Gradle wrapper](source/FFT_Android/) |
-| iPhone · iOS 17+ | [Original Xcode ZIP](downloads/FFT_iOS_Demo_Live_0.5.0.zip) | [Swift, Xcode project and model check](source/FFT_iOS/) |
-| Documentation | [Original supplied PDF](downloads/FFT_User_and_Programmers_Guide_v0.5.0.pdf) | [Guide source and assets](guide/) |
+| Android Studio | [Project ZIP · R1 notes](downloads/FFT_Android_Demo_Live_0.5.0.zip) | [Kotlin, tests and Gradle wrapper](source/FFT_Android/) |
+| iPhone · iOS 17+ | [Xcode ZIP · R1 notes](downloads/FFT_iOS_Demo_Live_0.5.0.zip) | [Swift, Xcode project and model check](source/FFT_iOS/) |
+| Documentation | [Archived PDF · older labels](downloads/FFT_User_and_Programmers_Guide_v0.5.0.pdf) | [Guide source and assets](guide/) |
 
-The supplied PDF retains account-specific Library references. Use the GitHub edition above for public downloads. Its first 14 pages match the supplied rendering. Pages 15 and 16 reflect repository availability and link directly to GitHub.
+Use the [R1 terminology and guide](../../guides/v0.5.0-r1/) for current instructions. R1 updates documentation only. The application source code and APK are unchanged. The [original byte-for-byte archive](https://github.com/RandoSY/measured-human-performance/tree/645c1f26d83d8572c20fb6f86534a04bac966ecc/fft/mobile/v0.5.0) retains earlier documentation, screenshots and ZIPs.
 
 ## Verification and limitations
 

@@ -10,6 +10,10 @@
 
 The original Apple team field is blank. This is an unsigned Xcode project. The prior README and patch are historical.
 
+## How to read the display
+
+A **cadence prompt** is the sound FFT generates to tell you when to take one step. Live mode can also signal the same timing by vibration. Each step is one footfall. One complete cycle takes four steps (up, up, down, down). **SPM** means steps per minute. **BPM** means heartbeats per minute. The phone counts detected steps separately from scheduled cadence prompts.
+
 ## First run
 
 Choose **DEMO** on the opening screen. Leave the phone on a table. No account, participant details, movement, Bluetooth or external sensor is needed to run the demo. The sample is silent. It illustrates the numbers without asking anyone to step.
@@ -19,8 +23,8 @@ The blue SIMULATED DATA label stays visible. Turquoise SPM counts footfalls per 
 | Time | What to look for |
 |---|---|
 | 0 s | A target of 90 SPM and a starting heart rate of 72 BPM. |
-| 10 s | One cue missed. 14 steps for 15 cues gives 93% compliance. |
-| 22 s | Another cue missed. 31 steps for 33 cues. |
+| 10 s | The demo simulates 15 cadence prompts and 14 steps, giving 93% compliance. |
+| 22 s | The demo now shows 31 steps for 33 simulated cadence prompts. |
 | 30 s | Recovery begins at 117 BPM. The step count freezes at 43. The cadence card switches from target to average. |
 | 45 s | Heart rate reaches 87 BPM. The demo shows a drop of 30 BPM over 15 seconds. |
 

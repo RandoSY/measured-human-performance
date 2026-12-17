@@ -17,7 +17,7 @@ This source tree was created from the user's current, functioning Android Studio
 
 ## Safety patch applied to the working tree
 
-1. Added `android.permission.VIBRATE` for the haptic metronome.
+1. Added `android.permission.VIBRATE` for vibration with cadence prompts.
 2. Wrapped haptic vibration in `SecurityException` protection so supplemental haptics cannot crash an active test.
 3. Test preflight now requires Activity Recognition permission when the phone exposes a hardware step detector.
 4. IMU step-detector registration checks Activity Recognition permission before registering the sensor.

@@ -2,6 +2,8 @@
 
 This directory preserves the strongest surviving public-safe FFT+ release material recovered from the Intellectual Estate.
 
+**Terminology in historical files.** A **cadence prompt** is the sound FFT makes to tell you when to take one step. A step is one footfall. Cadence is measured in steps per minute (SPM). Only heart rate is measured in beats per minute (BPM). See the [current guide](../../fft/guides/v0.5.0-r1/FFT_User_and_Programmers_Guide_v0.5.0_R1.pdf) for updated labels.
+
 ## What is here
 
 - `docs/FFTPlus_R2.1_Operators_Guide.recovered.md.gz` — lossless gzip archive of the recovered text edition of the 43-page FFT+ R2.1 Operator Guide.
@@ -25,7 +27,7 @@ The recovered material documents this path:
 1. BBC micro:bit V2.21 / nRF52833 runs the local tester firmware.
 2. A standard BLE Heart Rate Service monitor connects to the micro:bit, which acts as BLE central for HRS.
 3. A Chromium browser connects to the micro:bit Nordic UART Service, with the micro:bit acting as NUS peripheral.
-4. The browser sends configuration and displays status; workload timing, metronome cues, movement verification, and safety-state decisions remain local to the micro:bit.
+4. The browser sends configuration and displays status; workload timing, cadence prompts, movement verification, and safety-state decisions remain local to the micro:bit.
 5. The R2.1 dashboard includes configuration, preflight, calibration, arm/start, stop/abort, HRM status, trial data, CSV/JSON/transcript export, and a browser-only demo stream.
 
 The historical PlatformIO build uses the h2zero n-able Arduino platform and NimBLE-Arduino on the BBC micro:bit V2.21 target. The recovered R2.0.2 configuration also documents the increased main task stack and static transmit formatting buffer used to address a connection-time stack overflow.

@@ -12,7 +12,7 @@ Open this folder in Android Studio for Android or open FFT_iOS.xcodeproj in Xcod
 4. For a 180-second reference run with 253 steps, expect 84.3 SPM. The archived demonstration had a target of 87 SPM and simulated heart rate of 94 BPM average and 119 BPM peak. These numbers are examples, never defaults.
 5. Verify on a small phone with larger text before release. Confirm the stop button remains accessible. Native build, signing and device testing remain outstanding.
 
-No changes to timing, Bluetooth handling, scoring or stop thresholds. Internal metronome identifiers retain their original names for compatibility.
+No changes to timing, Bluetooth handling, scoring or stop thresholds. Internal timer identifiers retain their original names for compatibility.
 
 ---
 
@@ -27,15 +27,15 @@ Native Android/Kotlin prototype for a controlled step fitness test.
 - Participant setup: name/ID, age, sex/category, body mass, body height.
 - Test prescription: target external mechanical power (W), physical step height, duration.
 - Transparent cadence calculation: `P = m g h f`.
-- Four-beat stepping pattern: **UP · UP · DOWN · DOWN**.
+- Four steps per cycle, with one cadence prompt per step — **UP · UP · DOWN · DOWN**.
 - Standard Bluetooth LE Heart Rate Service scanning/connection and live HR notifications.
 - Works with standards-compliant chest straps; Polar H10/H9 use the standard BLE Heart Rate Service.
 - Explicit HR hard-stop ceiling required before the test can start.
-- Immediate test/metronome stop when received HR reaches or exceeds that ceiling.
+- Test and cadence prompts stop when received HR reaches or exceeds that ceiling.
 - Safety stop if the HR stream is lost for >8 s during a test.
 - Phone accelerometer/linear-acceleration capability check.
 - Android hardware `TYPE_STEP_DETECTOR` support when available, with live step count and observed cadence.
-- Compliance score compares detected footfalls and observed cadence with the commanded four-beat cue.
+- Compliance score compares detected footfalls and observed cadence with the scheduled cadence prompts and target pace.
 - Local-only SharedPreferences storage. No account, cloud, analytics, ads, or network permission.
 - Material 3 dark navy/cyan visual system with a cleaner text-first Home screen and custom stepping-figure launcher icon.
 - Adaptive icon packaging: separate navy background, transparent stepping foreground, Android 13+ monochrome themed-icon layer, plus legacy density-specific launcher PNGs.
@@ -47,7 +47,7 @@ For a participant with mass `m` kg, step rise `h` m and requested external mecha
 
 ```
 cycles_per_min = 60 P / (m g h)
-metronome_bpm  = 4 * cycles_per_min
+target_spm     = 4 * cycles_per_min
 ```
 
 The model counts positive gravitational work during ascent. It does **not** attempt to estimate metabolic power, efficiency, or negative work on descent.
@@ -63,7 +63,7 @@ The reference baseline also declares `android.permission.VIBRATE`, treats haptic
 3. No HR update for 8 seconds → immediate software stop.
 4. Manual STOP is always visible on the test screen.
 
-“Stop” means the app stops cadence cues, timing and recording and displays the reason. A phone cannot physically stop a participant from continuing to move.
+“Stop” means the app stops cadence prompts, timing and recording and displays the reason. A phone cannot physically stop a participant from continuing to move.
 
 This is a prototype fitness-test controller and is **not a medical device**.
 
@@ -107,7 +107,7 @@ This reference ZIP intentionally excludes `app/build`, `.gradle`, `.kotlin`, `.i
 5. Sensors: scan and select the Polar device.
 6. Confirm live HR.
 7. Secure the phone in a front pocket / waist pouch.
-8. Start FFT and verify the 4-beat cue corresponds to UP · UP · DOWN · DOWN.
+8. Start FFT and verify one cadence prompt sounds for each step in UP · UP · DOWN · DOWN.
 9. Perform a low-intensity validation run before any higher workload testing.
 10. Verify the HR hard stop with a deliberately low temporary ceiling during bench testing (do not exercise to provoke a high HR).
 
