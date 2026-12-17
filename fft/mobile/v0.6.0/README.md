@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/fft-logo.png" width="180" alt="FFT logo with turquoise footprints and a coral heart"></p>
+
 # Fair Fitness Testing 0.6.0 • three exercise protocols
 
 Start with **Seated March → Demo → Start silent demo**. Use Faster or Slower to change the target in 5 SPM increments. Pause, resume and select Stop and recover. The simulated values illustrate the interface. No movement or hardware is required.
