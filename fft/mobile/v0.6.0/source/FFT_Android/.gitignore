@@ -1,0 +1,21 @@
+# Gradle / Kotlin caches
+.gradle/
+.kotlin/
+**/build/
+
+# Android Studio / IntelliJ per-machine metadata
+.idea/
+*.iml
+
+# Machine-specific Android SDK path
+local.properties
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Signing material must never be committed
+*.jks
+*.keystore
+key.properties

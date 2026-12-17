@@ -8,13 +8,13 @@ The emphasis is transparent measurement rather than opaque scoring. Raw observat
 
 ### FFT — Fair Fitness Testing
 
-**[FFT 0.5.0 · Demo + Live](fft/mobile/v0.5.0/)** · [User and Programmer’s Guide](fft/guides/v0.5.0-r1/FFT_User_and_Programmers_Guide_v0.5.0_R1.pdf) · [Android and iPhone source](fft/mobile/v0.5.0/source/) · [SHA-256 checksums](fft/mobile/v0.5.0/SHA256SUMS)
+**[FFT 0.6.0 · Seated March, Standing March and Step-Up](fft/mobile/v0.6.0/)** · [User and Programmer’s Guide](fft/mobile/v0.6.0/downloads/FFT_User_and_Programmers_Guide_v0.6.0.pdf) · [Android and iPhone source](fft/mobile/v0.6.0/source/) · [SHA-256 checksums](fft/mobile/v0.6.0/SHA256SUMS)
 
 A **cadence prompt** is the sound FFT makes to tell you when to take one step. A step is one footfall. Cadence is measured in steps per minute (SPM). Only heart rate is measured in beats per minute (BPM).
 
-Try the 45-second simulated run without sensors. The Android preview passed eight unit tests. Native iPhone compilation and physical testing remain pending.
+Try **Seated March → Demo** without sensors. Change the target pace, pause and watch a simulated minute of recovery. Live uses a Bluetooth heart rate monitor. Both marching protocols accept optional manual counts and perceived effort. Step-Up retains motion checks and a power-based target.
 
-FFT is the reference application for guided walking/fitness testing. Its architecture combines a requested work level, confirmation that the activity actually occurred, and live monitoring intended to keep the session within defined limits.
+The Android preview passed 13 unit tests. Both Swift model checks passed. Native iPhone compilation and physical testing remain pending. [Earlier Step-Up preview](fft/mobile/v0.5.0/)
 
 ### SQM+
 

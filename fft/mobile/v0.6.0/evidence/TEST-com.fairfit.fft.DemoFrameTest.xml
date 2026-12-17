@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fairfit.fft.DemoFrameTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:38:08.715Z" hostname="ab3819a556d9" time="0.084">
+  <properties/>
+  <testcase name="baseline" classname="com.fairfit.fft.DemoFrameTest" time="0.007"/>
+  <testcase name="missedCues" classname="com.fairfit.fft.DemoFrameTest" time="0.0"/>
+  <testcase name="fullTimeline" classname="com.fairfit.fft.DemoFrameTest" time="0.071"/>
+  <testcase name="recoveryFreezesSteps" classname="com.fairfit.fft.DemoFrameTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
