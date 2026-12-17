@@ -1,0 +1,130 @@
+--- a/app/src/main/java/com/fairfit/fft/ui/FftApp.kt
++++ b/app/src/main/java/com/fairfit/fft/ui/FftApp.kt
+@@ -39,7 +39,7 @@
+                 },
+                 actions = {
+                     state.heartRateBpm?.let {
+-                        AssistChip(onClick = {}, label = { Text("♥ $it") }, leadingIcon = { Icon(Icons.Rounded.Favorite, null) })
++                        AssistChip(onClick = {}, label = { Text("$it BPM", color=Color(0xFFFF9191)) }, leadingIcon = { Icon(Icons.Rounded.Favorite, null, tint=Color(0xFFFF9191)) })
+                         Spacer(Modifier.width(8.dp))
+                     }
+                 }
+@@ -83,7 +83,7 @@
+         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+             MetricCard("POWER", s.config.targetPowerW?.let { "${it.roundToInt()} W" } ?: "—", Modifier.weight(1f))
+             MetricCard("STEP", s.config.stepHeightCm?.let { "${"%.1f".format(it)} cm" } ?: "—", Modifier.weight(1f))
+-            MetricCard("RATE", beats?.let { "${it.roundToInt()} bpm" } ?: "—", Modifier.weight(1f))
++            MetricCard("TARGET", beats?.let { "${it.roundToInt()} SPM" } ?: "—", Modifier.weight(1f))
+         }
+         ElevatedCard {
+             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+@@ -93,7 +93,7 @@
+                     Text("Power-to-cadence model", fontWeight = FontWeight.Bold)
+                 }
+                 Text("P = m·g·h·f", fontSize = 28.sp, fontWeight = FontWeight.Black)
+-                Text("The app counts one complete up/up/down/down pattern as one cycle. The cue is four beats per cycle, so the metronome rate is 4 × cycle rate.", color = MaterialTheme.colorScheme.onSurfaceVariant)
++                Text("The app counts one complete up/up/down/down pattern as one cycle. Each cue calls for one step. Target cadence in steps per minute (SPM) is four times the cycle rate. BPM measures heartbeats per minute.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                 Text("Calculated cycle rate: ${cycles?.let { "%.1f cycles/min".format(it) } ?: "enter weight, step height and watts"}")
+             }
+         }
+@@ -163,13 +163,13 @@
+             ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha=.10f))) {
+                 Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                     Column { Text("CYCLE RATE", style = MaterialTheme.typography.labelSmall); Text("%.1f /min".format(c), fontSize=24.sp, fontWeight=FontWeight.Black) }
+-                    Column(horizontalAlignment = Alignment.End) { Text("4-BEAT CUE", style = MaterialTheme.typography.labelSmall); Text("%.0f bpm".format(b), fontSize=24.sp, fontWeight=FontWeight.Black, color=MaterialTheme.colorScheme.primary) }
++                    Column(horizontalAlignment = Alignment.End) { Text("TARGET SPM", style = MaterialTheme.typography.labelSmall); Text("%.0f SPM".format(b), fontSize=24.sp, fontWeight=FontWeight.Black, color=MaterialTheme.colorScheme.primary) }
+                 }
+             }
+         }
+ 
+         SectionTitle("Safety + compliance")
+-        LabeledField("HR hard-stop ceiling (bpm)", maxHr, { maxHr = digits(it,3) }, keyboardType = KeyboardType.Number)
++        LabeledField("HR hard-stop ceiling (BPM)", maxHr, { maxHr = digits(it,3) }, keyboardType = KeyboardType.Number)
+         Text("No age-predicted ceiling is inserted automatically. Enter the limit specified by the testing protocol or clinician.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+         Text("Cadence tolerance: ±${tolerance.roundToInt()}%")
+         Slider(value = tolerance, onValueChange = { tolerance = it }, valueRange = 5f..30f, steps = 4)
+@@ -195,7 +195,7 @@
+         ElevatedCard {
+             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                 Text(s.connectedDeviceName ?: "No HR sensor connected", fontWeight = FontWeight.Bold, fontSize=18.sp)
+-                Text(s.heartRateBpm?.let { "$it bpm · live" } ?: "Standard Bluetooth Heart Rate Service", color = if (s.heartRateBpm != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
++                Text(s.heartRateBpm?.let { "$it BPM · live" } ?: "Standard Bluetooth Heart Rate Service", color = if (s.heartRateBpm != null) Color(0xFFFF9191) else MaterialTheme.colorScheme.onSurfaceVariant)
+                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                     if (!s.blePermissionGranted) OutlinedButton(onClick = requestPermissions) { Text("Grant permission") }
+                     else Button(onClick = { controller.scan() }, enabled = !s.isScanning) { Icon(Icons.Rounded.BluetoothSearching, null); Spacer(Modifier.width(6.dp)); Text(if (s.isScanning) "Scanning…" else "Scan") }
+@@ -241,15 +241,15 @@
+         if (running) {
+             Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                 MetricCard("TIME", formatTime(s.elapsedSec), Modifier.weight(1f))
+-                MetricCard("HEART", s.heartRateBpm?.let { "$it bpm" } ?: "—", Modifier.weight(1f), danger = s.config.maxHeartRateBpm?.let { limit -> (s.heartRateBpm ?: 0) >= limit - 5 } ?: false)
++                MetricCard("HEART", s.heartRateBpm?.let { "$it BPM" } ?: "—", Modifier.weight(1f), danger = s.config.maxHeartRateBpm?.let { limit -> (s.heartRateBpm ?: 0) >= limit - 5 } ?: false)
+                 MetricCard("STEPS", "${s.detectedSteps}", Modifier.weight(1f))
+             }
+             ElevatedCard {
+                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                     Text("Compliance", fontWeight=FontWeight.Bold)
+                     LinearProgressIndicator(progress = { s.compliancePercent / 100f }, modifier=Modifier.fillMaxWidth())
+-                    Text("${s.compliancePercent}% · detected cadence ${s.observedCadenceBpm?.let { "%.0f bpm".format(it) } ?: "learning…"}")
+-                    Text("HR hard stop: ${s.config.maxHeartRateBpm ?: "—"} bpm", color=MaterialTheme.colorScheme.onSurfaceVariant)
++                    Text("${s.compliancePercent}% · detected cadence ${s.observedCadenceBpm?.let { "%.0f SPM".format(it) } ?: "learning…"}", color=MaterialTheme.colorScheme.primary)
++                    Text("HR hard stop: ${s.config.maxHeartRateBpm ?: "—"} BPM", color=MaterialTheme.colorScheme.onSurfaceVariant)
+                 }
+             }
+             Button(onClick={ controller.stopTest() }, colors=ButtonDefaults.buttonColors(containerColor=MaterialTheme.colorScheme.error), modifier=Modifier.fillMaxWidth().height(58.dp)) {
+@@ -277,9 +277,9 @@
+             drawArc(Color(0xFF33D7E8), -90f, 360f*(compliance.coerceIn(0,100)/100f), false, style=Stroke(18f, cap=StrokeCap.Round))
+         }
+         Column(horizontalAlignment=Alignment.CenterHorizontally) {
+-            Text(bpm?.toString() ?: "—", fontSize=58.sp, fontWeight=FontWeight.Black)
+-            Text("BEATS / MIN", style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.onSurfaceVariant)
+-            Text(if (active) "UP · UP · DOWN · DOWN" else "4-beat step cycle", style=MaterialTheme.typography.labelSmall, color=MaterialTheme.colorScheme.primary)
++            Text(bpm?.toString() ?: "—", color=MaterialTheme.colorScheme.primary, fontSize=58.sp, fontWeight=FontWeight.Black)
++            Text("TARGET · SPM", style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.primary)
++            Text(if (active) "UP · UP · DOWN · DOWN" else "steps per minute", style=MaterialTheme.typography.labelSmall, color=MaterialTheme.colorScheme.primary)
+         }
+     }
+ }
+@@ -296,7 +296,8 @@
+             HorizontalDivider()
+             Text("Duration ${formatTime(s.elapsedSec)}")
+             Text("Compliance ${s.compliancePercent}%  ·  expected ${s.expectedBeats} cues / detected ${s.detectedSteps} steps")
+-            Text("Heart rate avg ${s.averageHeartRate ?: "—"} bpm  ·  peak ${s.peakHeartRate ?: "—"} bpm")
++            if (s.elapsedSec > 0) Text("Average cadence %.1f SPM".format(s.detectedSteps * 60.0 / s.elapsedSec), color=MaterialTheme.colorScheme.primary)
++            Text("Heart rate avg ${s.averageHeartRate ?: "—"} BPM  ·  peak ${s.peakHeartRate ?: "—"} BPM", color=Color(0xFFFF9191))
+             val valid = s.compliancePercent >= (100 - tolerance)
+             Text(if(valid) "IMU cadence check: within configured tolerance" else "IMU cadence check: outside configured tolerance", color=if(valid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, fontWeight=FontWeight.Bold)
+         }
+@@ -318,7 +319,7 @@
+ private fun MetricCard(label: String, value: String, modifier: Modifier = Modifier, danger: Boolean = false) {
+     ElevatedCard(modifier) { Column(Modifier.padding(12.dp)) {
+         Text(label, style=MaterialTheme.typography.labelSmall, color=MaterialTheme.colorScheme.onSurfaceVariant)
+-        Text(value, fontWeight=FontWeight.Black, fontSize=18.sp, color=if(danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
++        Text(value, fontWeight=FontWeight.Black, fontSize=18.sp, color=if(danger) MaterialTheme.colorScheme.error else when(label) { "HEART" -> Color(0xFFFF9191); "TARGET" -> MaterialTheme.colorScheme.primary; else -> MaterialTheme.colorScheme.onSurface })
+     } }
+ }
+ 
+--- a/app/src/main/java/com/fairfit/fft/FftController.kt
++++ b/app/src/main/java/com/fairfit/fft/FftController.kt
+@@ -99,11 +99,11 @@
+         val currentHr = uiState.heartRateBpm ?: return
+         val ceiling = uiState.config.maxHeartRateBpm ?: return
+         if (currentHr >= ceiling) {
+-            uiState = uiState.copy(banner = "Cannot start: current HR $currentHr bpm is at/above the configured ceiling $ceiling bpm.")
++            uiState = uiState.copy(banner = "Cannot start: current HR $currentHr BPM is at/above the configured ceiling $ceiling BPM.")
+             return
+         }
+         if (bpm !in 40.0..240.0) {
+-            uiState = uiState.copy(banner = "Calculated metronome rate ${bpm.roundToInt()} bpm is outside the supported 40–240 bpm range. Adjust power or step height.")
++            uiState = uiState.copy(banner = "Target cadence ${bpm.roundToInt()} SPM is outside the supported 40–240 SPM range. Adjust power or step height.")
+             return
+         }
+         heartRates.clear()
+@@ -196,7 +196,7 @@
+         uiState = uiState.copy(heartRateBpm = bpm, heartRateAgeMs = 0)
+         val ceiling = uiState.config.maxHeartRateBpm
+         if (uiState.testStatus == TestStatus.RUNNING && ceiling != null && bpm >= ceiling) {
+-            finishTest(TestStatus.STOPPED, "Safety stop: heart rate reached $bpm bpm (limit $ceiling)")
++            finishTest(TestStatus.STOPPED, "Safety stop: heart rate reached $bpm BPM (limit $ceiling BPM)")
+         }
+     }
+     override fun onError(message: String) { uiState = uiState.copy(banner = message) }

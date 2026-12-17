@@ -1,0 +1,124 @@
+package com.fairfit.fft.ui
+
+import android.os.SystemClock
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.fairfit.fft.DemoFrame
+import kotlinx.coroutines.delay
+
+private val blue = Color(0xFF90C6FF)
+private val coral = Color(0xFFFF9191)
+private val aqua = Color(0xFF33D7E8)
+
+@Composable
+fun ModeChooser(select: (String) -> Unit) {
+    Surface(Modifier.fillMaxSize()) {
+        Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text("FFT", color=aqua, fontSize=44.sp, fontWeight=FontWeight.Black)
+            Text("Fair Fitness Tester", style=MaterialTheme.typography.headlineMedium)
+            Text("Choose a mode", color=MaterialTheme.colorScheme.onSurfaceVariant)
+            ModeCard("LIVE", "Polar or other BLE monitor", "Use your own monitor and phone motion. Setup and preflight checks apply.", Color(0xFF65E5BA)) { select("live") }
+            ModeCard("DEMO", "Watch a sample test", "45 seconds of simulated data. No strap, movement or permissions needed.", blue) { select("demo") }
+        }
+    }
+}
+
+@Composable
+private fun ModeCard(tag:String, title:String, detail:String, tint:Color, open:()->Unit) {
+    ElevatedCard(onClick=open, modifier=Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text(tag, color=tint, fontWeight=FontWeight.Black, letterSpacing=2.sp)
+            Text(title, style=MaterialTheme.typography.titleLarge)
+            Text(detail, color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+fun DemoScreen(exit:()->Unit) {
+    var elapsed by remember { mutableLongStateOf(0L) }
+    var playing by remember { mutableStateOf(true) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) playing = false
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(playing) {
+        if (playing) {
+            val start = SystemClock.elapsedRealtime() - elapsed
+            while (playing) {
+                elapsed = (SystemClock.elapsedRealtime() - start).coerceAtMost(45000L)
+                if (elapsed == 45000L) playing = false else delay(100)
+            }
+        }
+    }
+    BackHandler { exit() }
+    val f = DemoFrame(elapsed)
+    Surface(Modifier.fillMaxSize()) {
+        Column(Modifier.safeDrawingPadding().padding(horizontal=18.dp,vertical=10.dp)) {
+            Text("DEMO  •  SIMULATED DATA", color=blue,fontWeight=FontWeight.Black,letterSpacing=1.sp)
+            Text("No measurements saved", style=MaterialTheme.typography.bodySmall)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=14.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                    Text(f.phase,Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+                    Text("%02d / 45 s".format(f.seconds))
+                }
+                LinearProgressIndicator(progress={elapsed/45000f},modifier=Modifier.fillMaxWidth(),color=blue)
+                Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Reading(if(f.recovery) "Avg cadence" else "Target cadence", if(f.recovery) "86" else "90", "SPM",aqua)
+                    Reading("Heart rate",f.bpm.toString(),"BPM",coral)
+                }
+                Text("Heart rate  •  30 s stepping + 15 s recovery",style=MaterialTheme.typography.labelMedium,color=coral)
+                Canvas(Modifier.fillMaxWidth().height(85.dp)) {
+                    val x = size.width/45f
+                    fun point(t:Int) = Offset(t*x, size.height*(122-DemoFrame(t*1000L).bpm)/55f)
+                    drawLine(blue.copy(alpha=.6f),Offset(30*x,0f),Offset(30*x,size.height),2f)
+                    for(i in 1..f.seconds) drawLine(coral,point(i-1),point(i),3.dp.toPx())
+                    drawCircle(coral,4.dp.toPx(),point(f.seconds))
+                }
+                Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Reading("Steps",f.steps.toString(),"of "+f.cues+" cues",aqua)
+                    Reading("Compliance",f.compliance?.let { "$it%" } ?: "—","steps / cues",blue)
+                }
+                Text(f.note)
+                if(f.recovery) Text("Target 90 SPM  •  Average 86 SPM",color=aqua)
+            }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick=exit,modifier=Modifier.weight(1f)){Text("Exit demo")}
+                Button(onClick={ if(f.done) elapsed=0L; playing = !playing },modifier=Modifier.weight(1f)){
+                    Text(if(f.done) "Replay" else if(playing) "Pause" else "Resume")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.Reading(label:String,value:String,unit:String,tint:Color) {
+    ElevatedCard(Modifier.weight(1f)) {
+        Column(Modifier.padding(12.dp)) {
+            Text(label,style=MaterialTheme.typography.labelMedium)
+            Text(value,fontWeight=FontWeight.Black,fontSize=32.sp,color=tint)
+            Text(unit,color=tint,style=MaterialTheme.typography.labelLarge)
+        }
+    }
+}
