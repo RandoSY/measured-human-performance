@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fairfit.fft.MarchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T23:56:30.618Z" hostname="518b58b2da34" time="0.078">
+  <properties/>
+  <testcase name="preflight" classname="com.fairfit.fft.MarchTest" time="0.0"/>
+  <testcase name="recoveryWindow" classname="com.fairfit.fft.MarchTest" time="0.008"/>
+  <testcase name="pauseAndStop" classname="com.fairfit.fft.MarchTest" time="0.016"/>
+  <testcase name="ratesAndCounts" classname="com.fairfit.fft.MarchTest" time="0.038"/>
+  <testcase name="cadenceIsManual" classname="com.fairfit.fft.MarchTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

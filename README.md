@@ -8,9 +8,9 @@ The emphasis is transparent measurement rather than opaque scoring. Raw observat
 
 ### FFT — Fair Fitness Testing
 
-<a href="fft/mobile/v0.6.0/"><img src="fft/assets/fft-logo.png" width="120" alt="FFT logo with turquoise footprints and a coral heart"></a>
+<a href="fft/mobile/v0.6.1/"><img src="fft/assets/fft-logo.png" width="120" alt="FFT logo with turquoise footprints and a coral heart"></a>
 
-**[FFT 0.6.0 · Seated March, Standing March and Step-Up](fft/mobile/v0.6.0/)** · [User and Programmer’s Guide](fft/mobile/v0.6.0/downloads/FFT_User_and_Programmers_Guide_v0.6.0.pdf) · [Android and iPhone source](fft/mobile/v0.6.0/source/) · [SHA-256 checksums](fft/mobile/v0.6.0/SHA256SUMS)
+**[FFT 0.6.1 · Seated March, Standing March and Step-Up](fft/mobile/v0.6.1/)** · [User and Programmer’s Guide](fft/mobile/v0.6.1/downloads/FFT_User_and_Programmers_Guide_v0.6.1.pdf) · [Android and iPhone source](fft/mobile/v0.6.1/source/) · [SHA-256 checksums](fft/mobile/v0.6.1/SHA256SUMS)
 
 A **cadence prompt** is the sound FFT makes to tell you when to take one step. A step is one footfall. Cadence is measured in steps per minute (SPM). Only heart rate is measured in beats per minute (BPM).
 

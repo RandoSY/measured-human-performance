@@ -1,0 +1,149 @@
+--- fft_orig/FFT_Android/app/src/main/AndroidManifest.xml	2026-08-23 13:31:18.000000000 +0000
++++ fft_ref/FFT_Android/app/src/main/AndroidManifest.xml	2026-08-24 16:08:08.715261296 +0000
+@@ -18,6 +18,9 @@
+     <!-- Required for TYPE_STEP_DETECTOR on Android 10+ -->
+     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+ 
++    <!-- Haptic metronome; normal permission, no runtime prompt -->
++    <uses-permission android:name="android.permission.VIBRATE" />
++
+     <application
+         android:allowBackup="true"
+         android:fullBackupContent="false"
+--- fft_orig/FFT_Android/app/src/main/java/com/fairfit/fft/Metronome.kt	2026-08-23 13:31:18.000000000 +0000
++++ fft_ref/FFT_Android/app/src/main/java/com/fairfit/fft/Metronome.kt	2026-08-24 16:08:08.715414413 +0000
+@@ -55,7 +55,16 @@
+             @Suppress("DEPRECATION") context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+         } ?: return
+         if (!vibrator.hasVibrator()) return
+-        if (Build.VERSION.SDK_INT >= 26) vibrator.vibrate(VibrationEffect.createOneShot(30, 90))
+-        else @Suppress("DEPRECATION") vibrator.vibrate(30)
++        try {
++            if (Build.VERSION.SDK_INT >= 26) {
++                vibrator.vibrate(VibrationEffect.createOneShot(30, 90))
++            } else {
++                @Suppress("DEPRECATION")
++                vibrator.vibrate(30)
++            }
++        } catch (_: SecurityException) {
++            // Haptics are supplemental. Never let a vibration-permission problem
++            // terminate an active FFT test.
++        }
+     }
+ }
+--- fft_orig/FFT_Android/app/src/main/java/com/fairfit/fft/FftController.kt	2026-08-23 13:31:58.000000000 +0000
++++ fft_ref/FFT_Android/app/src/main/java/com/fairfit/fft/FftController.kt	2026-08-24 16:08:08.715671445 +0000
+@@ -52,6 +52,7 @@
+             uiState.connectedDeviceName != null && uiState.heartRateBpm != null &&
+             lastHrAt != 0L && (SystemClock.elapsedRealtime() - lastHrAt) < 5_000 &&
+             uiState.heartRateBpm!! < uiState.config.maxHeartRateBpm!! && uiState.imuAvailable &&
++            (!uiState.stepDetectorAvailable || uiState.activityPermissionGranted) &&
+             uiState.testStatus != TestStatus.RUNNING
+ 
+     fun refreshPermissions() {
+@@ -89,7 +90,9 @@
+ 
+     fun startTest() {
+         if (!canStart) {
+-            uiState = uiState.copy(banner = "Preflight incomplete: profile, test settings, live HR, and phone motion sensor are required.")
++            uiState = uiState.copy(
++                banner = "Preflight incomplete: profile, test settings, live HR, motion sensor, and required motion permission are required."
++            )
+             return
+         }
+         val bpm = metronomeBpm ?: return
+--- fft_orig/FFT_Android/app/src/main/java/com/fairfit/fft/imu/ImuComplianceMonitor.kt	2026-08-23 13:31:58.000000000 +0000
++++ fft_ref/FFT_Android/app/src/main/java/com/fairfit/fft/imu/ImuComplianceMonitor.kt	2026-08-24 16:08:08.715805984 +0000
+@@ -1,12 +1,16 @@
+ package com.fairfit.fft.imu
+ 
++import android.Manifest
+ import android.content.Context
++import android.content.pm.PackageManager
+ import android.hardware.Sensor
+ import android.hardware.SensorEvent
+ import android.hardware.SensorEventListener
+ import android.hardware.SensorManager
++import android.os.Build
+ import android.os.Handler
+ import android.os.Looper
++import androidx.core.content.ContextCompat
+ import kotlin.math.sqrt
+ 
+ /**
+@@ -23,7 +27,8 @@
+         fun onMotionMagnitude(magnitude: Float)
+     }
+ 
+-    private val manager = context.getSystemService(SensorManager::class.java)
++    private val appContext = context.applicationContext
++    private val manager = appContext.getSystemService(SensorManager::class.java)
+     private val linear = manager?.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
+     private val accelerometer = manager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+     private val stepDetector = manager?.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+@@ -34,6 +39,7 @@
+     private val gravity = FloatArray(3)
+     private var lastFallbackPeakNs = 0L
+     private var fallbackArmed = true
++    private var usingStepDetector = false
+ 
+     fun publishCapabilities() = listener.onCapabilities(linear != null || accelerometer != null, stepDetector != null)
+ 
+@@ -44,7 +50,11 @@
+         lastFallbackPeakNs = 0L
+         fallbackArmed = true
+         running = true
+-        stepDetector?.let { manager?.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
++
++        usingStepDetector = stepDetector != null && hasActivityRecognitionPermission()
++        if (usingStepDetector) {
++            stepDetector?.let { manager?.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
++        }
+         (linear ?: accelerometer)?.let { manager?.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
+     }
+ 
+@@ -68,7 +78,7 @@
+             }
+             Sensor.TYPE_LINEAR_ACCELERATION -> {
+                 val m = magnitude(event.values[0], event.values[1], event.values[2])
+-                if (stepDetector == null) fallbackPeak(event.timestamp, m)
++                if (!usingStepDetector) fallbackPeak(event.timestamp, m)
+                 main.post { listener.onMotionMagnitude(m) }
+             }
+             Sensor.TYPE_ACCELEROMETER -> {
+@@ -79,12 +89,21 @@
+                 val y = event.values[1] - gravity[1]
+                 val z = event.values[2] - gravity[2]
+                 val m = magnitude(x, y, z)
+-                if (stepDetector == null) fallbackPeak(event.timestamp, m)
++                if (!usingStepDetector) fallbackPeak(event.timestamp, m)
+                 main.post { listener.onMotionMagnitude(m) }
+             }
+         }
+     }
+ 
++
++    private fun hasActivityRecognitionPermission(): Boolean {
++        return Build.VERSION.SDK_INT < 29 ||
++            ContextCompat.checkSelfPermission(
++                appContext,
++                Manifest.permission.ACTIVITY_RECOGNITION,
++            ) == PackageManager.PERMISSION_GRANTED
++    }
++
+     private fun fallbackPeak(timestampNs: Long, magnitude: Float) {
+         // Conservative fallback for phones without TYPE_STEP_DETECTOR.
+         // Hysteresis + refractory period reduces double-counting from one footfall.
+--- fft_orig/FFT_Android/app/build.gradle.kts	2026-08-23 14:28:56.000000000 +0000
++++ fft_ref/FFT_Android/app/build.gradle.kts	2026-08-24 16:08:08.715899874 +0000
+@@ -11,8 +11,8 @@
+         applicationId = "com.fairfit.fft"
+         minSdk = 26
+         targetSdk = 36
+-        versionCode = 4
+-        versionName = "0.4.0"
++        versionCode = 5
++        versionName = "0.4.1"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+     }
+ 

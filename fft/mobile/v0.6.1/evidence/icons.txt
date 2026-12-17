@@ -1,0 +1,4 @@
+9 iOS catalog entries checked, RGB opaque
+ic_launcher_monochrome.png 127.19 px radius, 132px maximum
+ic_launcher_foreground.png 127.19 px radius, 132px maximum
+Android density and adaptive resources checked

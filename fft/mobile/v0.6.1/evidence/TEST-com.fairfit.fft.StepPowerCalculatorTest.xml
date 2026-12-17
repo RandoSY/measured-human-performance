@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fairfit.fft.StepPowerCalculatorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-17T23:56:30.697Z" hostname="518b58b2da34" time="0.001">
+  <properties/>
+  <testcase name="calculatesCadence" classname="com.fairfit.fft.StepPowerCalculatorTest" time="0.001"/>
+  <testcase name="calculatesWorkPerCycle" classname="com.fairfit.fft.StepPowerCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
