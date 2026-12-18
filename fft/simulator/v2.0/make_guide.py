@@ -182,6 +182,7 @@ for title,slug in [('Bluetooth SIG • Heart Rate Profile 1.0, sensor role and s
 para('The implementation targets these public specifications. App-specific pairing restrictions, host Bluetooth support and on-air behavior remain to be verified. No Bluetooth certification is claimed.',sz=10.8,col=gray)
 page(15,'Close the loop with FFT LAB','Use the separate bench phone builds for automatic cadence feedback and receipt checking. This mode uses a private service instead of the standard heart rate service.')
 h('Install a separate receiver')
+para('Android shortcut • FFT_Bench_2.0_preview.apk is a debug-signed test build. The launcher says FFT Bench 2. Its internal version is 0.6.1-preview, inherited from the source. The build and 13 unit tests passed. Radio testing is still required. For source builds, use the following steps.')
 para('Extract FFT_Bench_Receivers_v2.0.zip. Open FFT_Android in Android Studio with Android SDK 36, or open FFT_iOS.xcodeproj on a Mac and set a signing team. Build and install FFT Bench. The separate application identifiers isolate the apps from ordinary FFT records. Look for SIMULATED DATA. The bench session save control is disabled.')
 h('Begin a new run')
 code(r'.venv/bin/python bench.py --feedback|.venv\Scripts\python.exe bench.py --feedback')

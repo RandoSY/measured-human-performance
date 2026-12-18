@@ -4,6 +4,8 @@
 
 **Does twice the pace mean twice the heart rate?** Make a prediction, then compare 40 and 80 footfalls per minute after 30 seconds of simulated effort. Change the subject, cadence or step height. Compare the change above rest with the total. The chart uses illustrative test bands. These models have not been calibrated against individual records.
 
+**[Android FFT Bench 2 preview APK](FFT_Bench_2.0_preview.apk)** · Separate debug-signed bench application, based on FFT 0.6.1-preview. Android assembly, 13 unit tests and APK signature verification passed. No device trial is claimed. Use FFT LAB with the --feedback option. The ordinary FFT app remains unchanged.
+
 ## Three ways to run
 
 1. Open FFT_Dashboard.html locally for an offline experiment. The hosted exhibit and file preview do not broadcast.
