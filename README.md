@@ -8,6 +8,10 @@ The emphasis is transparent measurement rather than opaque scoring. Raw observat
 
 ### FFT — Fair Fitness Testing
 
+**[Physiological Response Simulator 2.0](fft/simulator/v2.0/)** · [Try the interactive ATLAS experiment](https://randosy.github.io/project-atlas/atlas/fair-fitness-testing/simulator/) · [18-page user guide](fft/simulator/v2.0/FFT_Simulator_Guide_v2.0.pdf)
+
+Explore a synthetic heart rate response to cadence. Use standard BLE to test a compatible collector or the separate FFT LAB receivers for cadence feedback and receipt reports. Bench use only.
+
 <a href="fft/mobile/v0.6.1/"><img src="fft/assets/fft-logo.png" width="120" alt="FFT logo with turquoise footprints and a coral heart"></a>
 
 **[FFT 0.6.1 · Seated March, Standing March and Step-Up](fft/mobile/v0.6.1/)** · [User and Programmer’s Guide](fft/mobile/v0.6.1/downloads/FFT_User_and_Programmers_Guide_v0.6.1.pdf) · [Android and iPhone source](fft/mobile/v0.6.1/source/) · [SHA-256 checksums](fft/mobile/v0.6.1/SHA256SUMS)
