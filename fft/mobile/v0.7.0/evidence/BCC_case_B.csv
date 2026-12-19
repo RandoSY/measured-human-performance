@@ -1,0 +1,2 @@
+synthetic_case,mass_kg,height_cm,waist_cm,lean_kg,whtr,rise_cm,method,correction_factor,baseline_w,adjusted_w,baseline_spm,adjusted_spm,selected_model
+B,90.000000,175.000000,110.000000,54.000000,0.628571,15.000000,bcc_reference_0.8_reduction_only,0.750000,30.000000,22.500000,54.384865,40.788649,bcc

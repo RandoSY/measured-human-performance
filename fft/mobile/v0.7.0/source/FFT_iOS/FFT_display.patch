@@ -1,0 +1,142 @@
+--- a/FFT/ContentView.swift
++++ b/FFT/ContentView.swift
+@@ -9,6 +9,7 @@
+     static let teal = Color(red: 24/255, green: 169/255, blue: 160/255)
+     static let ice = Color(red: 246/255, green: 250/255, blue: 253/255)
+     static let muted = Color(red: 156/255, green: 177/255, blue: 198/255)
++    static let pulse = Color(red: 1, green: 145/255, blue: 145/255)
+     static let danger = Color(red: 1, green: 107/255, blue: 107/255)
+ }
+ 
+@@ -52,7 +53,7 @@
+             }
+             Spacer()
+             if let hr = controller.heartRateBpm {
+-                Label("\(hr)", systemImage: "heart.fill").font(.subheadline.bold()).foregroundStyle(FFTColor.cyan)
++                Label("\(hr) BPM", systemImage: "heart.fill").font(.subheadline.bold()).foregroundStyle(FFTColor.pulse)
+                     .padding(.horizontal, 10).padding(.vertical, 7).background(FFTColor.navy2).clipShape(Capsule())
+             }
+         }.padding(.horizontal, 18).padding(.vertical, 10).background(FFTColor.navy)
+@@ -68,12 +69,12 @@
+                 HStack(spacing: 10) {
+                     MetricCard(title: "POWER", value: controller.config.targetPowerW.map { "\(Int($0.rounded())) W" } ?? "—")
+                     MetricCard(title: "STEP", value: controller.config.stepHeightCm.map { String(format: "%.1f cm", $0) } ?? "—")
+-                    MetricCard(title: "RATE", value: controller.metronomeBPM.map { "\(Int($0.rounded())) bpm" } ?? "—")
++                    MetricCard(title: "TARGET", value: controller.metronomeBPM.map { "\(Int($0.rounded())) SPM" } ?? "—")
+                 }
+                 FFTCard {
+                     Label("Power-to-cadence model", systemImage: "function").font(.headline).foregroundStyle(FFTColor.ice)
+                     Text("P = m·g·h·f").font(.system(size: 28, weight: .black)).foregroundStyle(FFTColor.ice)
+-                    Text("One up/up/down/down pattern is one cycle. FFT cues four beats per cycle.").font(.subheadline).foregroundStyle(FFTColor.muted)
++                    Text("One up/up/down/down pattern is one cycle. Each cue calls for one step. SPM measures steps per minute and BPM measures heartbeats per minute.").font(.subheadline).foregroundStyle(FFTColor.muted)
+                     Text("Calculated cycle rate: \(controller.cycleRate.map { String(format: "%.1f cycles/min", $0) } ?? "enter weight, step height and watts")").font(.subheadline).foregroundStyle(FFTColor.ice)
+                 }
+                 FFTCard {
+@@ -127,13 +128,13 @@
+                         HStack {
+                             VStack(alignment: .leading) { Text("CYCLE RATE").font(.caption); Text(String(format: "%.1f /min", c)).font(.title2.bold()) }
+                             Spacer()
+-                            VStack(alignment: .trailing) { Text("4-BEAT CUE").font(.caption); Text("\(Int((c*4).rounded())) bpm").font(.title2.bold()).foregroundStyle(FFTColor.cyan) }
++                            VStack(alignment: .trailing) { Text("TARGET SPM").font(.caption); Text("\(Int((c*4).rounded())) SPM").font(.title2.bold()).foregroundStyle(FFTColor.cyan) }
+                         }.foregroundStyle(FFTColor.ice)
+                     }
+                 }
+ 
+                 SectionLabel("SAFETY + COMPLIANCE")
+-                OptionalIntField("HR hard-stop ceiling (bpm)", value: $config.maxHeartRateBpm)
++                OptionalIntField("HR hard-stop ceiling (BPM)", value: $config.maxHeartRateBpm)
+                 Text("No age-predicted ceiling is inserted automatically. Enter the limit specified by the testing protocol or clinician.").font(.caption).foregroundStyle(FFTColor.muted)
+                 Text("Cadence tolerance: ±\(config.cadenceTolerancePercent)%").foregroundStyle(FFTColor.ice)
+                 Slider(value: Binding(get: { Double(config.cadenceTolerancePercent) }, set: { config.cadenceTolerancePercent = Int($0.rounded()) }), in: 5...30, step: 5).tint(FFTColor.cyan)
+@@ -178,7 +179,7 @@
+                 SectionLabel("HEART RATE")
+                 FFTCard {
+                     Text(controller.connectedDeviceName ?? "No HR sensor connected").font(.headline).foregroundStyle(FFTColor.ice)
+-                    Text(controller.heartRateBpm.map { "\($0) bpm" } ?? "Standard Bluetooth Heart Rate Service").foregroundStyle(controller.heartRateBpm == nil ? FFTColor.muted : FFTColor.cyan)
++                    Text(controller.heartRateBpm.map { "\($0) BPM" } ?? "Standard Bluetooth Heart Rate Service").foregroundStyle(controller.heartRateBpm == nil ? FFTColor.muted : FFTColor.pulse)
+                     HStack(spacing: 8) {
+                         Circle().fill(controller.connectedDeviceName == nil ? FFTColor.muted : FFTColor.cyan).frame(width: 8, height: 8)
+                         Text(controller.hrConnectionState).font(.caption).foregroundStyle(FFTColor.muted)
+@@ -195,7 +196,7 @@
+                     ForEach(controller.devices) { device in
+                         Button { controller.connectHeartRate(id: device.id) } label: {
+                             HStack {
+-                                Image(systemName: "heart.fill").foregroundStyle(FFTColor.cyan)
++                                Image(systemName: "heart.fill").foregroundStyle(FFTColor.pulse)
+                                 VStack(alignment: .leading) { Text(device.name).fontWeight(.bold); Text(device.id.uuidString).font(.caption2).foregroundStyle(FFTColor.muted) }
+                                 Spacer(); Text("\(device.rssi) dBm").font(.caption).foregroundStyle(FFTColor.muted)
+                             }.padding(14).background(FFTColor.navy2).clipShape(RoundedRectangle(cornerRadius: 16)).foregroundStyle(FFTColor.ice)
+@@ -255,14 +256,14 @@
+                 if controller.testStatus == .running {
+                     HStack(spacing: 10) {
+                         MetricCard(title: "TIME", value: formatTime(controller.elapsedSec))
+-                        MetricCard(title: "HEART", value: controller.heartRateBpm.map { "\($0) bpm" } ?? "—", danger: isHeartNearLimit)
++                        MetricCard(title: "HEART", value: controller.heartRateBpm.map { "\($0) BPM" } ?? "—", danger: isHeartNearLimit)
+                         MetricCard(title: "STEPS", value: "\(controller.detectedSteps)")
+                     }
+                     FFTCard {
+                         Text("Compliance").font(.headline).foregroundStyle(FFTColor.ice)
+                         ProgressView(value: Double(controller.compliancePercent), total: 100).tint(FFTColor.cyan)
+-                        Text("\(controller.compliancePercent)% · detected cadence \(controller.observedCadenceBpm.map { "\(Int($0.rounded())) bpm" } ?? "learning…")").foregroundStyle(FFTColor.ice)
+-                        Text("HR hard stop: \(controller.config.maxHeartRateBpm.map(String.init) ?? "—") bpm").font(.caption).foregroundStyle(FFTColor.muted)
++                        Text("\(controller.compliancePercent)% · detected cadence \(controller.observedCadenceBpm.map { "\(Int($0.rounded())) SPM" } ?? "learning…")").foregroundStyle(FFTColor.cyan)
++                        Text("HR hard stop: \(controller.config.maxHeartRateBpm.map(String.init) ?? "—") BPM").font(.caption).foregroundStyle(FFTColor.muted)
+                         HStack {
+                             Text(controller.hrConnectionState)
+                             Spacer()
+@@ -311,10 +312,11 @@
+                 .font(.title3.bold()).foregroundStyle(status == .completed ? FFTColor.cyan : FFTColor.danger)
+             HStack { MetricCard(title: "DURATION", value: formatTime(summary.elapsedSec)); MetricCard(title: "COMPLIANCE", value: "\(summary.compliancePercent)%") }
+             Text("Expected \(summary.expectedBeats) cues · detected \(summary.detectedSteps) steps").foregroundStyle(FFTColor.ice)
+-            Text("Heart rate avg \(summary.averageHeartRate.map(String.init) ?? "—") bpm · peak \(summary.peakHeartRate.map(String.init) ?? "—") bpm").foregroundStyle(FFTColor.ice)
++            if summary.elapsedSec > 0 { Text(String(format: "Average cadence %.1f SPM", Double(summary.detectedSteps) * 60.0 / Double(summary.elapsedSec))).foregroundStyle(FFTColor.cyan) }
++            Text("Heart rate avg \(summary.averageHeartRate.map(String.init) ?? "—") BPM · peak \(summary.peakHeartRate.map(String.init) ?? "—") BPM").foregroundStyle(FFTColor.pulse)
+             if let targetBPM {
+                 let within = summary.compliancePercent >= max(0, 100 - tolerance)
+-                Text("Motion cadence check: \(within ? "within configured tolerance" : "outside configured tolerance") · target \(Int(targetBPM.rounded())) bpm").font(.caption).foregroundStyle(FFTColor.muted)
++                Text("Motion cadence check: \(within ? "within configured tolerance" : "outside configured tolerance") · target \(Int(targetBPM.rounded())) SPM").font(.caption).foregroundStyle(FFTColor.muted)
+             }
+             if let reason = summary.stopReason { Text(reason).foregroundStyle(FFTColor.danger).fontWeight(.semibold) }
+         }
+@@ -330,9 +332,9 @@
+             Circle().stroke(FFTColor.navy2, lineWidth: 18)
+             Circle().trim(from: 0, to: running ? max(0.02, Double(compliance)/100) : 0.85).stroke(FFTColor.cyan, style: StrokeStyle(lineWidth: 18, lineCap: .round)).rotationEffect(.degrees(-90))
+             VStack(spacing: 2) {
+-                Text(bpm.map(String.init) ?? "—").font(.system(size: 56, weight: .black, design: .rounded)).foregroundStyle(FFTColor.ice)
+-                Text("BEATS / MIN").font(.caption.bold()).foregroundStyle(FFTColor.cyan)
+-                Text("4-beat step cycle").font(.caption2).foregroundStyle(FFTColor.muted)
++                Text(bpm.map(String.init) ?? "—").font(.system(size: 56, weight: .black, design: .rounded)).foregroundStyle(FFTColor.cyan)
++                Text("TARGET · SPM").font(.caption.bold()).foregroundStyle(FFTColor.cyan)
++                Text("steps per minute").font(.caption2).foregroundStyle(FFTColor.muted)
+             }
+         }.frame(width: 220, height: 220).padding(.vertical, 4)
+     }
+@@ -345,7 +347,7 @@
+     var body: some View {
+         VStack(spacing: 5) {
+             Text(title).font(.caption2.bold()).foregroundStyle(FFTColor.muted)
+-            Text(value).font(.headline.bold()).minimumScaleFactor(0.7).lineLimit(1).foregroundStyle(danger ? FFTColor.danger : FFTColor.ice)
++            Text(value).font(.headline.bold()).minimumScaleFactor(0.7).lineLimit(1).foregroundStyle(danger ? FFTColor.danger : (title == "HEART" ? FFTColor.pulse : (title == "TARGET" ? FFTColor.cyan : FFTColor.ice)))
+         }.frame(maxWidth: .infinity).padding(.vertical, 13).background(FFTColor.navy2).clipShape(RoundedRectangle(cornerRadius: 16))
+     }
+ }
+--- a/FFT/FFTController.swift
++++ b/FFT/FFTController.swift
+@@ -90,7 +90,7 @@
+         }
+         guard let bpm = metronomeBPM else { return }
+         guard (40...240).contains(bpm) else {
+-            banner = "Calculated cue rate \(Int(bpm.rounded())) bpm is outside the supported 40–240 bpm range. Adjust power or step height."
++            banner = "Target cadence \(Int(bpm.rounded())) SPM is outside the supported 40–240 SPM range. Adjust power or step height."
+             return
+         }
+         guard let currentHR = heartRateBpm, let ceiling = config.maxHeartRateBpm, currentHR < ceiling else {
+@@ -143,7 +143,7 @@
+             self.heartRateBpm = bpm
+             if self.testStatus == .running { self.heartRates.append(bpm) }
+             if self.testStatus == .running, let ceiling = self.config.maxHeartRateBpm, bpm >= ceiling {
+-                self.finishTest(status: .stopped, reason: "Safety stop: heart rate reached \(bpm) bpm (limit \(ceiling))")
++                self.finishTest(status: .stopped, reason: "Safety stop: heart rate reached \(bpm) BPM (limit \(ceiling) BPM)")
+             }
+         }
+         hr.onError = { [weak self] in self?.banner = $0 }

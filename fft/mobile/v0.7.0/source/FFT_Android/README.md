@@ -1,0 +1,39 @@
+# FFT 0.7.0 • Android Demo + Live
+
+Open FFT_Android in Android Studio with JDK 17 and Android SDK 36. Select the debug variant and Run. Or use ./gradlew testDebugUnitTest assembleDebug (gradlew.bat on Windows).
+
+The debug build is configured to use com.fairfit.fft.preview.bcc and the launcher name FFT 0.7.0 Preview. When built and installed, it installs separately from earlier previews and the original live app. The release variant retains com.fairfit.fft. Keep your original signing key for distribution.
+
+DemoFrameTest checks the synthetic timeline independently of Android sensors. The demo is a separate screen. Only Live creates the BLE, motion and profile controller. Older patches and the prior README are historical, already incorporated where applicable.
+
+
+
+
+One audible **cadence prompt** calls for one intended footfall. Cadence is in steps per minute (SPM). Only heart rate uses beats per minute (BPM). Demo is silent. Live accepts a standard Bluetooth heart rate monitor such as a Polar H9 or H10. An external BLE simulator also appears as Live.
+
+| Exercise | Control | Observation |
+| --- | --- | --- |
+| Seated March | Alternate feet from a stable chair without wheels. Select target cadence and time. | Optional manual step count, heart rate change, effort and one-minute recovery |
+| Standing March | Alternate feet in place. No platform. | Same measurements with separate history |
+| Step-Up | Mass, rise and power set a four-step cycle. | Existing phone motion checks and heart rate summary. Its 45-second Demo has 15 seconds of simulated recovery. |
+
+## March Live
+
+1. Use a clinician-approved plan for exercise. Set pace, duration and personal heart rate stop limit. Keep the phone visible and within reach. Tap Scan for Polar / BLE, allow access, select the sensor and wait for a fresh reading below the limit.
+2. Check media volume. Choose Start marching. Each return of one foot to the floor is one step. Ask an observer to count both feet during active time. The app makes no inference about steps from prompts. Pace changes are manual. Maintain the same lift range and arm movement for comparisons.
+3. Stop if unwell. Stop and recover silences prompts and starts the recovery clock. Pause excludes time from the active duration while monitoring continues. A lost connection, eight seconds without accepted data, reaching the limit or leaving the foreground ends the run. FFT cannot physically stop movement.
+4. The starting value is the last fresh reading at launch. Change is current minus start. The one-minute drop is end minus the first accepted reading 60–63 seconds after stopping. Missing values remain blank. Do not interpret these exploratory measurements as clinical scores.
+5. Enter an optional manual count and effort from 0 to 10. Manual SPM equals 60 times counted steps divided by active seconds. Save on phone retains the ten most recent saved summaries per marching posture in app preferences. Platform backup settings may apply. Clear this history removes that posture’s records. No account or upload is required.
+
+## Optional BCC research calculator
+
+Choose **Step-Up · BCC research** on the exercise selection screen. Select fictional case A, B or C, vary baseline watts and rise, and toggle Apply BCC to compare models. Both calculated results stay visible. Share synthetic CSV exports both workloads, both cadences, factor, independent WHtR and selected model as plain CSV text.
+
+The candidate factor is C = min(1, (assumed lean mass / actual mass) / 0.8). Corrected watts = baseline watts × C. Cadence = 240 × watts / (actual mass × 9.80665 × rise in metres). The reference fraction is arbitrary and not validated. WHtR = waist / standing height, not a lean-mass estimate. No personal input, audio, sensors, saved session or Live controller is used. No real exercise prescription, clinical inference or pediatric ranking.
+
+Example case B: 90 kg actual, 54 kg assumed lean, 175 cm tall, 110 cm waist; WHtR 0.629. At 30 W and 15 cm rise, standard = 54.4 SPM; BCC = 0.75, 22.5 W and 40.8 SPM. This changes the selected workload, not the physics. Equal physiological strain is a hypothesis to test.
+
+## Verification
+
+The Kotlin and Swift BCC models compiled and passed checks; exported case B CSVs matched exactly. Existing Swift Demo and March model checks passed; all Swift sources parsed. Android full Gradle build was blocked by uncached AGP 9.0.1; no new APK or full Android JUnit result. Native iOS build, device/monitor testing and participant validation remain open. See the release evidence directory. This is an experimental source preview, not a medical device or a store release.
+
