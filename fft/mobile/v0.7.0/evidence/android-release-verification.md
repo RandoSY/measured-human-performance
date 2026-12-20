@@ -1,0 +1,12 @@
+# FFT Android 0.7.0 preview — build verification
+- Source revision: [b3bf16c8](https://github.com/RandoSY/measured-human-performance/commit/b3bf16c8b65d099fa4e886015c4be54168b0b900)
+- GitHub Actions: [successful build and publish run 50558205576](https://github.com/RandoSY/measured-human-performance/actions/runs/50558205576)
+- Gradle 9.1.0; AGP 9.0.1; Kotlin Compose plugin 2.2.10; JDK 17; Android SDK 36
+- `testDebugUnitTest assembleDebug`: **BUILD SUCCESSFUL**
+- `apksigner verify`: verifies, APK Signature Scheme v2 true
+- Package: `com.fairfit.fft.preview.bcc`; version code 9; version name `0.7.0-preview`
+- Published file: [FFT_0.7.0_preview.apk](https://github.com/RandoSY/measured-human-performance/releases/download/fft-v0.7.0-preview/FFT_0.7.0_preview.apk)
+- Size: 4,152,994 bytes
+- SHA-256: `463138193b0614628995f37ddb9bf42288d6981ac1d6d67aeb77b0f6f48f39d5`
+- Checksum verification in the publish job: OK.
+- Debug-signed testing preview, not a store release. Physical device and physiological validation remain open. BCC is a separate synthetic research calculator, not Live exercise control.

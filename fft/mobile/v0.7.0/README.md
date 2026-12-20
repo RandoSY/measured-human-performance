@@ -2,11 +2,11 @@
 
 # Fair Fitness Testing 0.7.0 • optional body composition research
 
-This source preview adds a separate Body Composition Correction (BCC) research calculator to Android and iPhone. The existing Live and Demo exercise protocols are unchanged. The Android debug package is separate from 0.6.1; keep old installations to retain saved sessions.
+This preview adds a separate Body Composition Correction (BCC) research calculator to Android and iPhone. The existing Live and Demo exercise protocols are unchanged. The Android debug package is separate from 0.6.1; keep old installations to retain saved sessions.
 
 Start with **Seated March → Demo → Start silent demo**. Use Faster or Slower to change the target in 5 SPM increments. Pause, resume and select Stop and recover. The simulated values illustrate the interface. No movement or hardware is required.
 
-[User and Programmer’s Guide](downloads/FFT_User_and_Programmers_Guide_v0.7.0.pdf) · [Android source](source/FFT_Android/) · [iPhone source](source/FFT_iOS/) · [Checksums](SHA256SUMS)
+[Download Android APK](https://github.com/RandoSY/measured-human-performance/releases/download/fft-v0.7.0-preview/FFT_0.7.0_preview.apk) · [APK SHA-256](https://github.com/RandoSY/measured-human-performance/releases/download/fft-v0.7.0-preview/FFT_0.7.0_preview.apk.sha256) · [User and Programmer’s Guide](downloads/FFT_User_and_Programmers_Guide_v0.7.0.pdf) · [Android source](source/FFT_Android/) · [iPhone source](source/FFT_iOS/) · [Checksums](SHA256SUMS)
 
 ## What the numbers mean
 
@@ -36,6 +36,6 @@ Example case B: 90 kg actual, 54 kg assumed lean, 175 cm tall, 110 cm waist; WHt
 
 ## Verification
 
-The Kotlin and Swift BCC models compiled and passed checks; exported case B CSVs matched exactly. Existing Swift Demo and March model checks passed; all Swift sources parsed. Android full Gradle build was blocked by uncached AGP 9.0.1; no new APK or full Android JUnit result. Native iOS build, device/monitor testing and participant validation remain open. See the release evidence directory. This is an experimental source preview, not a medical device or a store release.
+The Kotlin and Swift BCC models compiled and passed checks; exported case B CSVs matched exactly. Existing Swift Demo and March model checks passed; all Swift sources parsed. The earlier uncached AGP 9.0.1 dependency was resolved. GitHub Actions [run 50558205576](https://github.com/RandoSY/measured-human-performance/actions/runs/50558205576) passed the Android JUnit suite and assembled the debug APK. The build verified its v2 signature, package com.fairfit.fft.preview.bcc, version code 9 and version 0.7.0-preview. The published APK is 4,152,994 bytes with SHA-256 463138193b0614628995f37ddb9bf42288d6981ac1d6d67aeb77b0f6f48f39d5. It installs separately from the previous Android preview. Native iOS build, device/monitor testing and participant validation remain open. See the release evidence directory. This is an experimental preview, not a medical device or a store release.
 
 See source/ for both projects and evidence/ for build checks. Rebuild the PDF from guide/ with ReportLab and python3 build_guide.py. Verify the distribution from this directory with python3 verify.py. The [previous preview](../v0.6.1/) remains available. Run bash build_icons.sh from this directory with ImageMagick installed to compile all icon sizes from ../../assets/fft-logo.png.

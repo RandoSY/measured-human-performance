@@ -115,7 +115,7 @@ note('Read the result in context','Start is the reading at launch, which may dif
 end()
 start(4,'Install and check the preview','03   /   Checkout')
 h('Android 8 or later')
-body('Open source/FFT_Android in Android Studio with JDK 17 and SDK 36. Build the debug variant, then install and launch FFT 0.7.0 Preview. The debug package is separate from 0.6.1. No new APK has been verified or distributed.')
+body('Use the GitHub release link below to download FFT_0.7.0_preview.apk and install it on Android 8 or later. This debug package installs alongside 0.6.1. Developers can build source/FFT_Android with JDK 17 and SDK 36.')
 h('Mac mini and iPhone SE')
 step(1,'Open the Xcode project','Open source/FFT_iOS/FFT_iOS.xcodeproj on the Mac. Select FFT and an iOS 17 or later simulator. Press Command-R. Try all three Demo buttons.')
 step(2,'Set up signing','Use an iPhone SE running iOS 17 or later. In Xcode Settings, add your Apple account. Select the FFT target → Signing & Capabilities. Choose automatic signing, your team and a unique test bundle identifier.')
@@ -126,7 +126,7 @@ table(['TEST','EXPECTED RESULT'],[
 ('Live with BLE simulator','Use synthetic readings. Confirm audio, pause, resume, manual stop and a one-minute reading.'),
 ('Interrupt a run','Test the limit, disconnect, signal loss and backgrounding separately. Confirm prompts stop and the reason appears.'),
 ('Small display','Check that Stop and recover remains visible. Compare prompt timing with a stopwatch.')],[163,353])
-txt(48,y+18,'Open the GitHub source and checksums  →',12,'b',T);link((48,y,380,30),'https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.7.0')
+txt(48,y+18,'Download the verified APK and checksum  →',12,'b',T);link((48,y,380,30),'https://github.com/RandoSY/measured-human-performance/releases/tag/fft-v0.7.0-preview')
 end()
 start(5,'How the software works','04   /   Programmer')
 lead('Both marching postures share a timing engine. Their histories stay separate. Neither marching protocol computes mechanical power.')
@@ -139,7 +139,7 @@ table(['PLATFORM','SOURCE AND CHECKS'],[
 ('Android','March.kt and ui/MarchScreen.kt. Use JDK 17, SDK 36 and ./gradlew testDebugUnitTest assembleDebug in FFT_Android.'),
 ('iPhone','Models.swift and ContentView.swift. In FFT_iOS run bash CheckMarch.command and bash CheckDemo.command. Build the app itself with Xcode.'),
 ('Bluetooth','Heart Rate Service 180D and Measurement 2A37. A BLE simulator appears as Live. Label simulator records separately.')],[115,401])
-note('Verification boundary','The Kotlin and Swift BCC models compiled and passed; their CSVs matched. Swift Demo and March checks passed and Swift sources parsed. Android full build was blocked by missing AGP dependencies. Native iOS compilation, device and participant testing remain open.')
+note('Verification boundary','The Kotlin and Swift BCC models compiled and passed; their CSVs matched. Swift Demo and March checks passed and Swift sources parsed. Android unit tests, APK build and signature verification passed on GitHub Actions. Native iOS compilation, device and participant testing remain open.')
 end()
 start(6,'Compare composition models','05   /   BCC research')
 lead('A separate, optional calculator asks whether accounting for assumed lean mass could improve workload fairness. It is not a validated exercise prescription.')
