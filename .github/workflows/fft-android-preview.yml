@@ -24,11 +24,24 @@ jobs:
         working-directory: fft/mobile/v0.7.0/source/FFT_Android
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Prepare build environment
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare pinned Android SDK packages
         run: |
-          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdk="$RUNNER_TEMP/fft-android-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          curl --fail --silent --show-error --location --retry 3 https://dl.google.com/android/repository/platform-36_r02.zip -o "$RUNNER_TEMP/platform.zip"
+          curl --fail --silent --show-error --location --retry 3 https://dl.google.com/android/repository/build-tools_r36_linux.zip -o "$RUNNER_TEMP/build-tools.zip"
+          echo "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576  $RUNNER_TEMP/platform.zip" | sha1sum -c
+          echo "b0b6376977657e8ad9b969bacf4093601da2c6fb  $RUNNER_TEMP/build-tools.zip" | sha1sum -c
+          unzip -q "$RUNNER_TEMP/platform.zip" -d "$sdk/platforms"
+          unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$sdk/build-tools"
+          mv "$sdk/build-tools/android-16" "$sdk/build-tools/36.0.0"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "sdk.dir=$sdk" > local.properties
       - name: Compile and run JVM tests
         run: |
           chmod +x gradlew
