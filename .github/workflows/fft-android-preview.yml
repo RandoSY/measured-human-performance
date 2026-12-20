@@ -1,0 +1,75 @@
+name: Build FFT Android 0.7.0 preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fft-android-preview.yml'
+      - 'fft/mobile/v0.7.0/source/FFT_Android/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fft-android-0.7.0-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: fft/mobile/v0.7.0/source/FFT_Android
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare build environment
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Compile and run JVM tests
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug
+      - name: Verify signed preview package
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | tee "$RUNNER_TEMP/fft-badging.txt"
+          grep -F "name='com.fairfit.fft.preview.bcc'" "$RUNNER_TEMP/fft-badging.txt"
+          grep -F "versionCode='9'" "$RUNNER_TEMP/fft-badging.txt"
+          grep -F "versionName='0.7.0-preview'" "$RUNNER_TEMP/fft-badging.txt"
+          mkdir -p "$RUNNER_TEMP/fft-apk"
+          cp "$apk" "$RUNNER_TEMP/fft-apk/FFT_0.7.0_preview.apk"
+          cd "$RUNNER_TEMP/fft-apk"
+          sha256sum FFT_0.7.0_preview.apk > FFT_0.7.0_preview.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FFT_0.7.0_preview
+          path: ${{ runner.temp }}/fft-apk/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FFT_0.7.0_preview
+          path: apk
+      - name: Publish verified debug preview to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd apk
+          sha256sum -c FFT_0.7.0_preview.apk.sha256
+          if gh release view fft-v0.7.0-preview >/dev/null 2>&1; then
+            echo "Preview release already exists; refusing to replace it automatically."
+            exit 0
+          fi
+          gh release create fft-v0.7.0-preview FFT_0.7.0_preview.apk FFT_0.7.0_preview.apk.sha256 --target "$GITHUB_SHA" --prerelease --title "FFT 0.7.0 Android preview" --notes "Debug-signed Android preview. Optional synthetic BCC calculator; standard Live protocol unchanged. JVM tests and APK signature/package checks passed on GitHub Actions. Device testing and physiological validation remain open."
