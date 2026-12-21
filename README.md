@@ -20,7 +20,7 @@ A **cadence prompt** is the sound FFT makes to tell you when to take one step. A
 
 Start with **Participant setup → Save & choose exercise**. The same saved profile is shared by all Live protocols and can be edited from the exercise chooser or Step-Up Setup. Try **Seated March → Demo** without sensors. Change the target pace, pause and watch a simulated minute of recovery. Live uses a Bluetooth heart rate monitor. Both marching protocols accept optional manual counts and perceived effort. Step-Up derives its read-only target cadence from prescribed mechanical watts, actual mass and rise; the valid software interval (40–240 SPM inclusive) is now a required preflight check. It is not a physiological safety range. The optional BCC calculator remains synthetic research, not a live prescription.
 
-The 0.7.2 local Android build passed 22 JVM unit tests; the GitHub Actions build and release checks verify the Android package and unsigned iOS simulator compilation. Physical-device and physiological validation remain open. [0.7.1 cadence preview](fft/mobile/v0.7.1/) · [0.7.0 BCC preview](fft/mobile/v0.7.0/) · [0.6.1 March preview](fft/mobile/v0.6.1/) · [Earlier Step-Up preview](fft/mobile/v0.5.0/)
+The 0.7.2 local Android build passed 22 JVM unit tests; [GitHub Actions run 50715165285](https://github.com/RandoSY/measured-human-performance/actions/runs/50715165285) passed the Android build, APK signature/package checks, Swift profile and existing model checks, unsigned iOS Simulator build, and release upload. Physical-device and physiological validation remain open. [0.7.1 cadence preview](fft/mobile/v0.7.1/) · [0.7.0 BCC preview](fft/mobile/v0.7.0/) · [0.6.1 March preview](fft/mobile/v0.6.1/) · [Earlier Step-Up preview](fft/mobile/v0.5.0/)
 
 ### SQM+
 
