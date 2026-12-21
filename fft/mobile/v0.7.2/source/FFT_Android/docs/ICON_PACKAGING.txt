@@ -1,0 +1,15 @@
+FFT launcher icon packaging — v0.3
+
+Artwork:
+- FFT_icon_512.png: cleaned full-color stepping-figure icon.
+- FFT_icon_stepping_original_512.png: original generated stepping artwork.
+- FFT_icon_adaptive_foreground_432.png: transparent foreground art used by adaptive icons.
+- FFT_icon_monochrome_432.png: white alpha-mask layer for Android 13+ themed icons.
+
+Android resources:
+- drawable/ic_launcher_background.xml: solid FFT navy background.
+- drawable-xxxhdpi/ic_launcher_foreground.png: 432x432 (108dp at xxxhdpi), transparent foreground.
+- drawable-xxxhdpi/ic_launcher_monochrome.png: 432x432 monochrome themed foreground.
+- mipmap-anydpi-v26/ic_launcher*.xml: adaptive launcher definitions for Android 8+.
+- mipmap-anydpi-v33/ic_launcher*.xml: adaptive definitions with monochrome themed icon for Android 13+.
+- mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}: legacy launcher and round-launcher PNGs.
